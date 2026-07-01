@@ -1,0 +1,323 @@
+{
+  "name": "AI Video Generation Portal",
+  "slug": "ai-video-portal",
+  "version": 1,
+  "description": "A floating prompt card streams a current of energy particles across to a glowing portal ring, through which the generated video or image materializes with a shimmer-dissolve reveal.",
+  "dependencies": [],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "ai",
+    "video",
+    "portal",
+    "particles",
+    "generative",
+    "webgl",
+    "shader",
+    "creative",
+    "premium"
+  ],
+  "category": "Premium",
+  "featured": false,
+  "poster": "/images/heroes/ai-video-portal.png",
+  "install": {
+    "package": "@crazygl/hero-ai-video-portal"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1200,
+    "managedHeight": true,
+    "defaultHeight": 720,
+    "styleInheritance": "none",
+    "usesCanvas": true,
+    "usesWebGL": true,
+    "usesThree": false,
+    "pointerTracking": true,
+    "resizeTracking": true,
+    "scrollTracking": false,
+    "supportsImages": true,
+    "supportsTransparency": true,
+    "interactive": true,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "pointer",
+      "none"
+    ],
+    "interactivity": "pointer"
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Content",
+        "fields": [
+          {
+            "id": "contentType",
+            "label": "Content Type",
+            "type": "select",
+            "default": "heading",
+            "options": [
+              {
+                "label": "Heading",
+                "value": "heading"
+              },
+              {
+                "label": "Two Columns",
+                "value": "two-columns"
+              },
+              {
+                "label": "Custom",
+                "value": "custom"
+              }
+            ]
+          },
+          {
+            "id": "heading",
+            "label": "Heading",
+            "type": "text",
+            "default": "Type it. Watch it generate.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "subheading",
+            "label": "Subheading",
+            "type": "textarea",
+            "default": "Describe a scene and the portal renders it \u2014 your words become moving images in seconds.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "column1",
+            "label": "Column 1",
+            "type": "node",
+            "default": "<h2>Prompt to output</h2><p>A current of energy carries your prompt into the portal.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "column2",
+            "label": "Column 2",
+            "type": "node",
+            "default": "<h2>Live reveal</h2><p>The generated clip materializes with a shimmer dissolve.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "content",
+            "label": "Content",
+            "type": "node",
+            "default": "<h1>Type it. Watch it generate.</h1><p>Your words become moving images.</p>",
+            "showWhen": {
+              "contentType": "custom"
+            }
+          },
+          {
+            "id": "headingFontFamily",
+            "label": "Heading Font",
+            "type": "font",
+            "default": "Inherit",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Prompt Card",
+        "fields": [
+          {
+            "id": "cardSide",
+            "label": "Card Side",
+            "type": "select",
+            "default": "left",
+            "options": [
+              {
+                "label": "Left (portal right)",
+                "value": "left"
+              },
+              {
+                "label": "Right (portal left)",
+                "value": "right"
+              }
+            ],
+            "description": "Which side the prompt card floats on. The portal always sits opposite."
+          },
+          {
+            "id": "cardTitle",
+            "label": "Card Title",
+            "type": "text",
+            "default": "Prompt"
+          },
+          {
+            "id": "promptText",
+            "label": "Prompt Text",
+            "type": "textarea",
+            "default": "Aerial drone shot at golden hour gliding over a coastline \u2014 slow forward sweep, glassy water, long shadows reaching inland.",
+            "description": "The editable sample prompt shown in the floating card. This is the 'text' in 'text becomes video.'"
+          },
+          {
+            "id": "promptModel",
+            "label": "Model Badge",
+            "type": "text",
+            "default": "image-gen v3",
+            "description": "Small badge in the card header, e.g. a model name or version."
+          },
+          {
+            "id": "generateLabel",
+            "label": "Generate Button Label",
+            "type": "text",
+            "default": "Generate"
+          }
+        ]
+      },
+      {
+        "label": "Generated Media",
+        "fields": [
+          {
+            "id": "generatedMedia",
+            "label": "Generated Media",
+            "type": "media",
+            "default": "https://crazygl.com/samples/drone-2.mp4",
+            "description": "The output revealed through the portal. An image (JPG/PNG/WebP/AVIF) or a video URL (.mp4/.webm). Video loops muted; the still image is shimmered so it still looks alive."
+          },
+          {
+            "id": "revealStyle",
+            "label": "Reveal Style",
+            "type": "select",
+            "default": "dissolve",
+            "options": [
+              {
+                "label": "Dissolve (noise front)",
+                "value": "dissolve"
+              },
+              {
+                "label": "Iris (clean radial)",
+                "value": "iris"
+              },
+              {
+                "label": "Scanline (vertical wipe)",
+                "value": "scanline"
+              }
+            ],
+            "description": "How the media materializes inside the portal disc."
+          },
+          {
+            "id": "revealCycle",
+            "label": "Reveal Cycle",
+            "type": "slider",
+            "default": 7.0,
+            "min": 3.0,
+            "max": 16.0,
+            "step": 0.5,
+            "unit": "s",
+            "description": "Seconds for one develop loop. Below ~4s feels frantic; 6-9s is the sweet spot."
+          }
+        ]
+      },
+      {
+        "label": "Portal",
+        "fields": [
+          {
+            "id": "portalRadius",
+            "label": "Portal Size",
+            "type": "slider",
+            "default": 0.3,
+            "min": 0.16,
+            "max": 0.46,
+            "step": 0.01,
+            "description": "Ring radius relative to canvas height. 0.28-0.34 is the photogenic range."
+          },
+          {
+            "id": "portalColor",
+            "label": "Portal Color",
+            "type": "color",
+            "default": "#5ad0ff",
+            "description": "Ring lip + swirling interior energy color."
+          },
+          {
+            "id": "accentColor",
+            "label": "Accent Color",
+            "type": "color",
+            "default": "#c08bff",
+            "description": "Particle stream + shimmer-edge accent."
+          },
+          {
+            "id": "glow",
+            "label": "Glow Intensity",
+            "type": "slider",
+            "default": 1.0,
+            "min": 0.3,
+            "max": 2.0,
+            "step": 0.05,
+            "description": "Master brightness of ring, stream, and ambience. Above ~1.6 starts to bloom out."
+          },
+          {
+            "id": "swirlSpeed",
+            "label": "Swirl Speed",
+            "type": "slider",
+            "default": 0.6,
+            "min": 0,
+            "max": 2.0,
+            "step": 0.05,
+            "unit": "Hz",
+            "description": "Speed of the interior vortex energy. 0 = static field."
+          }
+        ]
+      },
+      {
+        "label": "Particle Stream",
+        "fields": [
+          {
+            "id": "particleDensity",
+            "label": "Particle Density",
+            "type": "slider",
+            "default": 0.6,
+            "min": 0,
+            "max": 1,
+            "step": 0.02,
+            "description": "How many particles ride the prompt-to-portal stream. 0 = no stream."
+          },
+          {
+            "id": "particleSpeed",
+            "label": "Stream Speed",
+            "type": "slider",
+            "default": 0.35,
+            "min": 0,
+            "max": 1.2,
+            "step": 0.02,
+            "unit": "Hz",
+            "description": "Flow speed of particles along the curve from card to portal."
+          }
+        ]
+      },
+      {
+        "label": "Atmosphere",
+        "fields": [
+          {
+            "id": "bgTop",
+            "label": "Background Top",
+            "type": "color",
+            "default": "#0b1326"
+          },
+          {
+            "id": "bgBottom",
+            "label": "Background Bottom",
+            "type": "color",
+            "default": "#04060f"
+          },
+          {
+            "id": "transparentBackground",
+            "label": "Transparent Background",
+            "type": "toggle",
+            "default": false,
+            "description": "Drop the backdrop so the portal, stream and card composite over whatever sits behind the hero."
+          }
+        ]
+      }
+    ]
+  }
+}
