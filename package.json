@@ -1,7 +1,7 @@
 {
   "name": "@crazygl/hero-ai-video-portal",
-  "version": "0.1.0",
-  "description": "AI Video Generation Portal — a floating prompt card streams a current of energy particles across to a glowing portal ring through which the generated video/media materializes with a shimmer-dissolve reveal.",
+  "version": "0.1.1",
+  "description": "AI Video Generation Portal — A floating prompt card streams a current of energy particles across to a glowing portal ring, through which the generated video or image materializes with a shimmer-dissolve reveal. A customizable CrazyGL animated hero section — WebGL, React, drop-in.",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -21,7 +21,7 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@crazygl/core": "^0.1.0"
+    "@crazygl/core": "^0.1.1"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -36,5 +36,32 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "keywords": [
+    "ai",
+    "video",
+    "portal",
+    "particles",
+    "generative",
+    "webgl",
+    "shader",
+    "creative",
+    "premium",
+    "ai-video-portal",
+    "crazygl",
+    "hero",
+    "hero-section",
+    "react",
+    "animation",
+    "ui",
+    "landing-page",
+    "interactive",
+    "frontend",
+    "component",
+    "canvas",
+    "three"
+  ],
+  "bugs": {
+    "url": "https://github.com/crazygl-com/hero-ai-video-portal/issues"
   }
 }
